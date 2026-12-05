@@ -145,7 +145,7 @@ The frame is the same for all of us, so that all results can be compared: the sa
 4. Run the whole notebook: **Runtime > Restart session and run all**.
 5. The last code cell must print **All checks passed**. If it does not, the error says what is wrong.
 6. Read the tables. Write GAP 2 and GAP 3 in our own words, with numbers from the tables.
-7. Hand in two files: the notebook, and `results/04_models_<name>.csv`. In Colab the result file is in the file panel on the left, in the folder `results`. Download it.
+7. Hand in two files: the notebook, and `results/04_models_<name>.csv`. In Colab the result file is not in the file panel. Add a new cell at the end, run `from google.colab import files; files.download("../results/04_models_<name>.csv")`, then delete that cell before you save the notebook.
 8. Put the notebook in `notebooks/` of this repo (**File > Save a copy in GitHub**), and the result file in `results/`. If that fails, send both files to Sajid.
 
 ### The two tests the frame runs
