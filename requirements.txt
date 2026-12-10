@@ -4,3 +4,6 @@ scikit-learn
 matplotlib
 jupyterlab
 ipykernel
+pymc
+arviz
+lime

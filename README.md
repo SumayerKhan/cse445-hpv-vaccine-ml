@@ -1,211 +1,113 @@
 # HPV vaccine acceptance among parents in Bangladesh: an ML study
 
-CSE445 group project. **We hand in on Sunday 20 December 2026.** We finish on Thursday 10 December.
+CSE445 Machine Learning, North South University. Group project, December 2026.
 
-Sections 1 to 4 take ten minutes to read. Section 4 says what each of us does now.
+We predict whether a parent in Bangladesh will vaccinate a daughter against HPV, from the answers of 2,147 parents in a nationwide survey (Hawlader et al., PLOS ONE 2024). Our main model is a **Bayesian softmax regression** fitted with NUTS in PyMC. We compare it with eight classical models, on parents the models never saw and on a whole division they never saw.
 
----
+**Start here:** [`notebooks/05_final_project.ipynb`](notebooks/05_final_project.ipynb) runs the whole project from the raw file: cleaning, EDA, the split, ten models, comparison, explanations, and five questions answered with the Bayesian model.
 
-## 1. The project in three sentences
+## The task
 
-1. We have the answers of 2,147 parents of daughters aged 9 to 15, interviewed in all 8 divisions of Bangladesh in 2023 (Hawlader et al., PLOS ONE 2024).
-2. From a parent's answers, our models predict one of three classes: **Will vaccinate**, **Only if free**, **Undecided or no**.
-3. The authors tested their model on the same parents it was trained on. We test on parents the model never saw, and on a whole division it never saw.
-
-We all learn these three sentences. Sir can ask any of us.
-
-**What is new in our project.** Our main model is a Bayesian model. A classical model learns one value for each weight. A Bayesian model learns a range of values for each weight: a narrow range where we have many parents, a wide range where we have few. So it can say how sure it is, and one model that we fit once can answer many questions about the decision. The classical models are what we compare it with. The authors used logistic regression, and we did not find a Bayesian model on this data.
-
-## 2. Where we are
-
-Updated: **Saturday 28 November 2026**.
-
-| # | Stage | Status | Dates |
+| Class | Meaning | Parents | Share |
 |---|---|---|---|
-| 1 | Clean the data | **Done** | 26 Nov |
-| 2 | Look at the data (EDA) | **Done** | 27 Nov |
-| 3 | Dataset guide and the one split | **Done** | 27 Nov |
-| 4 | Train the models | **Now. One notebook for each of us.** | 28 Nov - 2 Dec |
-| 5 | Compare and explain | Not started | 2 - 7 Dec |
-| 6 | Write the report | Not started | 2 - 10 Dec |
-| 7 | Pack the zip and rehearse | Not started | 10 - 19 Dec |
+| **Will vaccinate** | The parent will give the daughter the vaccine | 1,509 | 70.3% |
+| **Only if free** | Only if the government gives it for free | 354 | 16.5% |
+| **Undecided or no** | Not sure, or no | 284 | 13.2% |
 
-What exists today:
+A model that always says "Will vaccinate" is right 70.3% of the time. This is our **baseline**, and every score below stands next to it.
 
-| File | What it is |
-|---|---|
-| `data/raw/s003.csv` | The raw file from the paper: 2,151 rows, 131 columns. **We never edit it.** |
-| `data/raw/` (other files) | The paper, the questionnaire, and the table of the sample by division |
-| `data/hpv_clean.csv` | **The one clean file. Every notebook reads this file.** 2,147 rows, 101 columns. |
-| `data/split.csv` | **The one split.** 1,717 train parents, 430 test parents. |
-| `docs/dataset_guide.md` | **Read this first.** What is in the data, what we found, and the rules for the models. |
-| `notebooks/01_clean.ipynb` | How we made the clean file, with the reason for every decision |
-| `notebooks/02_eda.ipynb` | Our EDA of all 97 features |
-| `notebooks/03_split.ipynb` | How we made the split |
-| `notebooks/04_models_<name>.ipynb` | One notebook for each of us, with gaps to fill in |
-| `checks/sanity_check_clean_file.py` | 16 checks that compare the clean file with the raw file. All pass. |
-
-How the repository is organised:
-
-```
-README.md              this file
-requirements.txt       the Python packages we use
-data/
-  raw/                 the files from the paper: s003.csv, the paper, the questionnaire
-  hpv_clean.csv        the one clean file
-  split.csv            the one split
-docs/
-  dataset_guide.md     what is in the data, what we found, the rules
-notebooks/
-  01_clean.ipynb       how we made the clean file
-  02_eda.ipynb         our EDA
-  03_split.ipynb       how we made the split
-  04_models_<name>.ipynb   one for each of us
-results/               the result file of each model notebook goes here
-checks/                a program that checks the clean file against the raw file
-presentation/          the slides of our plan
-```
-
-## 3. Words we use
-
-| Word | Meaning |
-|---|---|
-| Row | One parent |
-| Feature | A column the model is allowed to read. We have 97. |
-| Target | The column the model must predict. Ours is `target_3class`. |
-| Class | One of the three values of the target |
-| Baseline | The score with no model, by always saying the most common class. Ours is 70.3%. |
-| Train set, test set | The parents the model learns from, and the parents kept hidden to test it |
-| Split | The file that says which parent is in the train set and which is in the test set |
-| Settings | The choices we make for a model before it learns, for example how deep a tree may grow |
-| Frame | The cells of a notebook that are already written |
-| Gap | A cell we fill in ourselves |
-
-The three classes:
-
-| Class | Parents | Share |
-|---|---|---|
-| **Will vaccinate** | 1,509 | 70.3% |
-| **Only if free** | 354 | 16.5% |
-| **Undecided or no** | 284 | 13.2% |
-
-## 4. Who does what
-
-### The models
-
-| Member | Models | Notebook |
-|---|---|---|
-| Punno | Gradient boosting | `notebooks/04_models_punno.ipynb` |
-| Rio | Decision tree, random forest | `notebooks/04_models_rio.ipynb` |
-| Udoy | k-nearest neighbours, naive Bayes | `notebooks/04_models_udoy.ipynb` |
-| Avishek | Support vector machine | `notebooks/04_models_avishek.ipynb` |
-| Sajid | Logistic regression, and the Bayesian model | `notebooks/04_models_sajid.ipynb` |
-
-### One more task for each of us
-
-| Member | Task |
-|---|---|
-| Punno | Join the five result files into one comparison table, and make its charts |
-| Rio | Which features matter most, from the tree models |
-| Udoy | Report: introduction, the data, related work |
-| Avishek | The final slides, the zip, and the text file with our names, IDs and phones |
-| Sajid | The Bayesian model. Report: method and limits. Final check of everything. |
-
-Each of us also writes the report section about our own model: how it works, its results, one table.
-
-### Dates
-
-| Date | What is due |
-|---|---|
-| **Sunday 29 November** | The notebook runs to "All checks passed", with any settings |
-| **Wednesday 2 December** | Final notebook: good settings, GAP 2 and GAP 3 written |
-| **Monday 7 December** | Our report section, and our extra task |
-| **Thursday 10 December** | Everything is joined into one report |
-| Sunday 20 December | We hand in |
-
-## 5. The model notebook
-
-Every notebook has the same frame and three gaps.
-
-| Part | What it does |
-|---|---|
-| Frame 1 to 3 | Loads the data and the split, picks the features, turns the answers into numbers |
-| **GAP 1** | **The model, and the settings to try** |
-| Frame 4 to 6 | Trains, runs both tests, shows the tables, checks, saves the result file |
-| **GAP 2** | **Five lines: how the model works** |
-| **GAP 3** | **Five lines: what the results show** |
-
-The frame is the same for all of us, so that all results can be compared: the same data, the same split, the same features, the same scores.
-
-### The steps
-
-1. Read `docs/dataset_guide.md`.
-2. Open the notebook. In Google Colab: **File > Open notebook > GitHub**, repository `SumayerKhan/cse445-hpv-vaccine-ml`.
-3. Fill in GAP 1: the model, and at least two settings with three values each.
-4. Run the whole notebook: **Runtime > Restart session and run all**.
-5. The last code cell must print **All checks passed**. If it does not, the error says what is wrong.
-6. Read the tables. Write GAP 2 and GAP 3 in our own words, with numbers from the tables.
-7. Hand in two files: the notebook, and `results/04_models_<name>.csv`. In Colab the result file is not in the file panel. Add a new cell at the end, run `from google.colab import files; files.download("../results/04_models_<name>.csv")`, then delete that cell before you save the notebook.
-8. Put the notebook in `notebooks/` of this repo (**File > Save a copy in GitHub**), and the result file in `results/`. If that fails, send both files to Sajid.
-
-### The two tests the frame runs
+The authors of the study fitted their model on all parents and reported how well it fits the same parents. We test every model twice:
 
 | Test | How | What it answers |
 |---|---|---|
-| The 80/20 split | Train on the 1,717 train parents, test on the 430 test parents | Does the model work on new parents from the same places? |
-| Leave one division out | Train on seven divisions, test on the eighth. Eight times. | Does the model work in a place it has never seen? |
+| 80/20 split | Train on 1,717 parents, test on 430 | Does the model work on new parents from the same places? |
+| Leave one division out | Train on seven divisions, test on the eighth, eight times | Does the model work in a place it has never seen? |
 
-Every model is run twice: without the five barrier features (`bar1` to `bar5`), and with them. The dataset guide, section 5.5, says why.
+## Results
 
-### The scores
+Main features (92, without the five barrier statements). All scores in %. The baseline is 70.5 on the 430 test parents and 70.3 on all parents.
 
-| Score | Meaning |
+| Model | Member | 80/20 accuracy | 80/20 macro F1 | 80/20 ROC AUC | New division accuracy | New division macro F1 |
+|---|---|---|---|---|---|---|
+| **Bayesian, with division shift** | Sajid | **84.0** | **73.7** | 90.9 | **71.3** | 41.7 |
+| Support vector machine | Avishek | 82.1 | 72.6 | 88.9 | 66.3 | 43.0 |
+| k-nearest neighbours | Udoy | 80.0 | 69.0 | 88.4 | 64.0 | 38.2 |
+| Gradient boosting | Punno | 81.6 | 68.9 | 89.2 | 65.7 | 42.9 |
+| AdaBoost | Sajid | 80.2 | 67.6 | 86.0 | 66.9 | 40.0 |
+| Decision tree | Rio | 77.0 | 66.7 | 84.4 | 59.7 | 33.0 |
+| Random forest | Rio | 80.9 | 66.6 | **91.8** | 68.6 | 31.7 |
+| Logistic regression | Sajid | 80.0 | 66.2 | 89.5 | 69.5 | 46.2 |
+| Bayesian, flat | Sajid | 79.8 | 65.0 | 90.1 | 69.6 | 43.9 |
+| Naive Bayes | Udoy | 54.2 | 51.2 | 82.8 | 52.0 | **48.4** |
+
+What we found:
+
+1. **Unseen parents.** The Bayesian division model is best (84.0 accuracy, 73.7 macro F1). It knows the parent's division, which the others do not. Without it, the support vector machine is best (82.1, 72.6).
+2. **Unseen divisions.** Every model loses a lot. Only the division model beats the baseline (71.3 against 70.3). With the barrier statements added, it reaches 75.5 accuracy and 53.7 macro F1, the best of all models.
+3. **Answers with a range.** Parents in Dhaka are 12.6 points less likely to say "Will vaccinate" than the same parents placed in Khulna (89% interval 5.8 to 19.5 points). The effect of having heard of HPV, +1.3 points (-3.8 to +6.2), cannot be told from zero.
+4. **Healthy sampling.** All 36 Bayesian fits: 0 divergences, r_hat at most 1.010, at least 702 effective draws.
+
+The full tables (precision, the share of each class right, every division) are in [`results/05_all_models.csv`](results/05_all_models.csv) and in the final notebook.
+
+## The Bayesian model in short
+
+For each parent the model computes a score for "Only if free" and for "Undecided or no" ("Will vaccinate" is fixed at 0) and turns the three scores into probabilities with the softmax. Every weight has a Normal(0, sigma) prior, and the data chooses sigma, the job that C does in logistic regression. The division version adds a shift for each division, Normal(0, tau), and the data chooses tau too. NUTS draws 4,000 believable sets of weights; a prediction is the average over the draws, and the spread over the draws says how sure the model is. For a division the model never saw, each draw gives it a fresh shift from Normal(0, tau).
+
+## Repository
+
+```
+README.md                    this file
+requirements.txt             the Python packages
+data/
+  raw/                       the files from the paper: s003.csv, the paper, the questionnaire
+  hpv_clean.csv              the one clean file (2,147 rows)
+  split.csv                  the one split (1,717 train, 430 test)
+docs/
+  dataset_guide.md           what is in the data, what we found, the rules for the models
+notebooks/
+  01_clean.ipynb             how we made the clean file, with the reason for every decision
+  02_eda.ipynb               EDA of all 97 features
+  03_split.ipynb             how we made the split
+  04_models_<name>.ipynb     each member's classical models
+  04_bayesian_sajid.ipynb    the Bayesian model, both versions
+  05_final_project.ipynb     the whole project in one notebook
+results/
+  04_*.csv                   the result file of each model notebook
+  05_all_models.csv          all ten models, both tests, both feature sets
+checks/                      16 checks of the clean file against the raw file
+presentation/                the slides of our plan
+```
+
+## How to run
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/jupyter lab notebooks/05_final_project.ipynb
+```
+
+The final notebook takes about 3 hours on an 8-core laptop, most of it the Bayesian sampling. The member notebooks take a few minutes each, except `04_bayesian_sajid.ipynb`.
+
+We ran everything with Python 3.12, scikit-learn 1.9.1, PyMC 6.4.0 and ArviZ 1.3.0. Gradient boosting was first trained in Google Colab with an older scikit-learn, and gives slightly different numbers there (81.4 accuracy and 68.5 macro F1 instead of 81.6 and 68.9). All other result rows match exactly.
+
+## Team
+
+| Member | Models |
 |---|---|
-| Accuracy | Out of 100 test parents, how many the model got right |
-| Macro-F1 | A score that treats the three classes as equally important. Accuracy can look good while the model fails on the two small classes. |
-| Right in each class | Of the parents who are really in a class, the share the model put there |
-| Baseline accuracy | What a model gets that always says the most common class |
+| Sajid | Logistic regression, AdaBoost, the Bayesian model; the final notebook |
+| Rio | Decision tree, random forest |
+| Punno | Gradient boosting |
+| Udoy | k-nearest neighbours, naive Bayes |
+| Avishek | Support vector machine |
 
-## 6. The rules
+## Limits
 
-1. **Fill in the gaps only.** We do not change any other cell.
-2. **One clean file, one split.** Nobody loads other data, makes a split, or chooses features. The frame does this.
-3. **The notebook runs from top to bottom** and prints "All checks passed".
-4. **We can explain our own model.** Any tool may help with the code. GAP 2 and GAP 3 are our own words, because sir can ask any of us.
-5. **Our own notebook only.** We never edit another member's notebook.
-6. **Every score stands next to the baseline.**
-7. **Stuck for more than 30 minutes: write in the group.** Late: say so before the date, not after.
+- The survey reached parents who were easy to reach, and each division had its own interviewers. Part of a division shift can be an interviewer effect.
+- Parents said what they would do. We do not know whether they vaccinated.
+- Every effect is "linked to", not "causes". A survey taken once cannot show a cause.
 
-## 7. The report
-
-| Section | Owner |
-|---|---|
-| 1. Introduction | Udoy |
-| 2. Related work | Udoy |
-| 3. Data | Udoy, from the dataset guide |
-| 4. Method | Sajid |
-| 5. Results: one part for each model | Each of us |
-| 5. Results: the comparison table and charts | Punno |
-| 5. Results: which features matter | Rio |
-| 6. Discussion and limits | Sajid |
-| 7. Conclusion | Sajid |
-
-Three rules for the report:
-
-1. We say "we did not find", never "nobody has done this".
-2. We say "linked to", never "causes". A survey taken once cannot show a cause.
-3. Every score stands next to the baseline.
-
-## 8. The zip
-
-1. The report as Word or LaTeX
-2. The report as PDF
-3. The Jupyter notebooks
-4. The raw data: `s003.csv`
-5. A `.txt` file with the group number and each member's name, ID and phone
-
-## 9. Source of the data
+## Source of the data
 
 Hawlader MDH et al. (2024). Acceptance of Human Papillomavirus (HPV) vaccine among the parents of eligible daughters (9-15 years) in Bangladesh: A nationwide study using Health Belief Model. PLOS ONE 19(11): e0310779. https://doi.org/10.1371/journal.pone.0310779
 
-The paper and its data files are published under the Creative Commons Attribution License (CC BY 4.0). It allows use and sharing when the authors and the source are credited. The files in `data/raw/` are the authors' work. We did not collect this data.
+The paper and its data files are published under the Creative Commons Attribution License (CC BY 4.0). The files in `data/raw/` are the authors' work. We did not collect this data.

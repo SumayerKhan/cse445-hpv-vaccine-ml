@@ -11,3 +11,6 @@ proposal.html
 *.out
 *.snm
 *.toc
+
+# Report: local until approved
+report/
