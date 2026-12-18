@@ -1,8 +1,10 @@
-# HPV vaccine acceptance among parents in Bangladesh: an ML study
+# Predicting HPV vaccine acceptance among parents in Bangladesh
 
-CSE445 Machine Learning, North South University. Group project, December 2026.
+*A Bayesian model tested on unseen parents and unseen divisions.*
 
-We predict whether a parent in Bangladesh will vaccinate a daughter against HPV, from the answers of 2,147 parents in a nationwide survey (Hawlader et al., PLOS ONE 2024). Our main model is a **Bayesian softmax regression** fitted with NUTS in PyMC. We compare it with eight classical models, on parents the models never saw and on a whole division they never saw.
+Group 1, CSE445 Machine Learning, North South University, December 2026. **[Read the report (PDF)](report/report.pdf)**
+
+We predict whether a parent in Bangladesh will vaccinate a daughter against HPV, from the answers of 2,147 parents in a nationwide convenience survey (Hawlader et al., PLOS ONE 2024). Our main model is a **Bayesian softmax regression** fitted with NUTS in PyMC. We compare it with eight classical models, on parents the models never saw and on a whole division they never saw.
 
 **Start here:** [`notebooks/05_final_project.ipynb`](notebooks/05_final_project.ipynb) runs the whole project from the raw file: cleaning, EDA, the split, ten models, comparison, explanations, and five questions answered with the Bayesian model.
 
@@ -43,9 +45,9 @@ Main features (92, without the five barrier statements). All scores in %. The ba
 What we found:
 
 1. **Unseen parents.** The Bayesian division model is best (84.0 accuracy, 73.7 macro F1). It knows the parent's division, which the others do not. Without it, the support vector machine is best (82.1, 72.6).
-2. **Unseen divisions.** Every model loses a lot. Only the division model beats the baseline (71.3 against 70.3). With the barrier statements added, it reaches 75.5 accuracy and 53.7 macro F1, the best of all models.
-3. **Answers with a range.** Parents in Dhaka are 12.6 points less likely to say "Will vaccinate" than the same parents placed in Khulna (89% interval 5.8 to 19.5 points). The effect of having heard of HPV, +1.3 points (-3.8 to +6.2), cannot be told from zero.
-4. **Healthy sampling.** All 36 Bayesian fits: 0 divergences, r_hat at most 1.010, at least 702 effective draws.
+2. **Unseen divisions.** Every model loses accuracy. With the main features only the division model beats the baseline (71.3 against 70.3), and it finds only 7.1% of the "Only if free" parents there. With the barrier statements added, it reaches 75.5 accuracy and 53.7 macro F1, the best of all models.
+3. **Answers with a range.** With the same answers, moving a parent from Khulna to Dhaka lowers the chance of "Will vaccinate" by 12.6 points (89% interval 5.8 to 19.5). The effect of having heard of HPV, +1.3 points (-3.8 to +6.2), cannot be told from zero.
+4. **Healthy sampling.** All 36 Bayesian fits: 0 divergences, r_hat below 1.01, at least 702 effective draws.
 
 The full tables (precision, the share of each class right, every division) are in [`results/05_all_models.csv`](results/05_all_models.csv) and in the final notebook.
 
@@ -75,7 +77,7 @@ results/
   04_*.csv                   the result file of each model notebook
   05_all_models.csv          all ten models, both tests, both feature sets
 checks/                      16 checks of the clean file against the raw file
-presentation/                the slides of our plan
+report/report.pdf            the report
 ```
 
 ## How to run
@@ -94,14 +96,15 @@ We ran everything with Python 3.12, scikit-learn 1.9.1, PyMC 6.4.0 and ArviZ 1.3
 
 | Member | Models |
 |---|---|
-| Sajid | Logistic regression, AdaBoost, the Bayesian model; the final notebook |
-| Rio | Decision tree, random forest |
-| Punno | Gradient boosting |
-| Udoy | k-nearest neighbours, naive Bayes |
-| Avishek | Support vector machine |
+| Sumayer Khan Sajid (Sajid) | Logistic regression, AdaBoost, the Bayesian model; the final notebook |
+| S M Safiul Mahbub (Rio) | Decision tree, random forest |
+| Golam Mohiuddin Chowdhury (Punno) | Gradient boosting |
+| Imrul Kayes Uday (Udoy) | k-nearest neighbours, naive Bayes |
+| Avishek Mallick (Avishek) | Support vector machine |
 
 ## Limits
 
+- We did not give the division to the classical models; with it, some of them may also improve.
 - The survey reached parents who were easy to reach, and each division had its own interviewers. Part of a division shift can be an interviewer effect.
 - Parents said what they would do. We do not know whether they vaccinated.
 - Every effect is "linked to", not "causes". A survey taken once cannot show a cause.

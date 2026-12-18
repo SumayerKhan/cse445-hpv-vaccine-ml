@@ -12,5 +12,6 @@ proposal.html
 *.snm
 *.toc
 
-# Report: local until approved
-report/
+# Report: only the PDF is in the repo
+report/*
+!report/report.pdf
