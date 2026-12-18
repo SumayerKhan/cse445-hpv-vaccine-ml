@@ -33,14 +33,14 @@ Main features (92, without the five barrier statements). All scores in %. The ba
 |---|---|---|---|---|---|---|
 | **Bayesian, with division shift** | Sajid | **84.0** | **73.7** | 90.9 | **71.3** | 41.7 |
 | Support vector machine | Avishek | 82.1 | 72.6 | 88.9 | 66.3 | 43.0 |
-| k-nearest neighbours | Udoy | 80.0 | 69.0 | 88.4 | 64.0 | 38.2 |
+| k-nearest neighbours | Uday | 80.0 | 69.0 | 88.4 | 64.0 | 38.2 |
 | Gradient boosting | Punno | 81.6 | 68.9 | 89.2 | 65.7 | 42.9 |
 | AdaBoost | Sajid | 80.2 | 67.6 | 86.0 | 66.9 | 40.0 |
 | Decision tree | Rio | 77.0 | 66.7 | 84.4 | 59.7 | 33.0 |
 | Random forest | Rio | 80.9 | 66.6 | **91.8** | 68.6 | 31.7 |
 | Logistic regression | Sajid | 80.0 | 66.2 | 89.5 | 69.5 | 46.2 |
 | Bayesian, flat | Sajid | 79.8 | 65.0 | 90.1 | 69.6 | 43.9 |
-| Naive Bayes | Udoy | 54.2 | 51.2 | 82.8 | 52.0 | **48.4** |
+| Naive Bayes | Uday | 54.2 | 51.2 | 82.8 | 52.0 | **48.4** |
 
 What we found:
 
@@ -99,7 +99,7 @@ We ran everything with Python 3.12, scikit-learn 1.9.1, PyMC 6.4.0 and ArviZ 1.3
 | Sumayer Khan Sajid (Sajid) | Logistic regression, AdaBoost, the Bayesian model; the final notebook |
 | S M Safiul Mahbub (Rio) | Decision tree, random forest |
 | Golam Mohiuddin Chowdhury (Punno) | Gradient boosting |
-| Imrul Kayes Uday (Udoy) | k-nearest neighbours, naive Bayes |
+| Imrul Kayes Uday (Uday) | k-nearest neighbours, naive Bayes |
 | Avishek Mallick (Avishek) | Support vector machine |
 
 ## Limits
