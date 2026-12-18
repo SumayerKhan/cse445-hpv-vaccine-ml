@@ -1,8 +1,6 @@
 # Dataset guide
 
-This guide is for every member of the group. Read it before you train a model.
-
-It says what the data is, what we found in it, and the rules that follow for the models. Every number comes from `notebooks/01_clean.ipynb` and `notebooks/02_eda.ipynb`.
+This guide says what the data is, what we found in it, and the rules that follow for the models. Every number comes from `notebooks/01_clean.ipynb` and `notebooks/02_eda.ipynb`.
 
 ---
 
@@ -125,9 +123,9 @@ The target is the answer to "Will you give your daughter the HPV vaccine?". Thes
 
 1,662 parents had never heard of HPV, and they were still asked the 20 belief statements. Most of them answered "Neutral". 166 parents gave the same answer to all 20 statements.
 
-## 6. Rules for everyone who trains a model
+## 6. Rules for the models
 
-These rules come from what we found. We decided them on 27 November.
+These rules come from what we found.
 
 | # | Rule | Why |
 |---|---|---|
